@@ -184,7 +184,7 @@ File: `backend/src/main/resources/application.properties`
 spring.datasource.url=jdbc:[yourkey]
 spring.datasource.username=[]
 spring.datasource.password=[yourDBpass]
-spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.driver-class-name=[]
 
 # JPA/Hibernate
 spring.jpa.hibernate.ddl-auto=update
