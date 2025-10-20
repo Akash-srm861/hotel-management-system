@@ -181,9 +181,9 @@ File: `backend/src/main/resources/application.properties`
 
 ```properties
 # Database (Supabase PostgreSQL)
-spring.datasource.url=jdbc:postgresql://db.dpxjebhvxdxrbndxxufw.supabase.co:5432/postgres
-spring.datasource.username=postgres
-spring.datasource.password=Natraj14@
+spring.datasource.url=jdbc:[yourkey]
+spring.datasource.username=[]
+spring.datasource.password=[yourDBpass]
 spring.datasource.driver-class-name=org.postgresql.Driver
 
 # JPA/Hibernate
