@@ -1,0 +1,33 @@
+# Example application.properties (DO NOT commit real secrets)
+# Copy this file to `application.properties` and fill in real values on your local machine.
+
+# Server Configuration
+server.port=3000
+spring.jackson.serialization.INDENT_OUTPUT=true
+
+# Supabase PostgreSQL Database Configuration
+spring.datasource.url=jdbc:postgresql://<DB_HOST>:5432/<DB_NAME>
+spring.datasource.username=<DB_USERNAME>
+spring.datasource.password=<DB_PASSWORD>
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+
+# Connection Pool
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.connection-timeout=30000
+
+# Groq AI Configuration
+groq.api.key=<GROQ_API_KEY>
+groq.api.url=https://api.groq.com/openai/v1/chat/completions
+groq.model=llama-3.1-70b-versatile
+
+# Notes:
+# - Keep `application.properties` out of version control. Add real secrets there only on your local machine.
+# - If you have already committed secrets, remove them from history before pushing (see README or ask for help).

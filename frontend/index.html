@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Luxe Hotel | Management Software</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen animate__animated animate__fadeIn">
+    <div class="login-container animate__animated animate__zoomIn">
+            <div class="login-header">
+                <i class="fas fa-crown"></i>
+                <div class="subtitle">Management Software</div>
+                <h3 style="margin-top: 0.5rem; font-weight: 400; color: #94a3b8;">Login</h3>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="manager">Manager</option>
+                        <option value="receptionist">Receptionist</option>
+                    </select>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <button type="button" id="addPersonnelBtn" class="add-personnel-btn">
+                    <i class="fas fa-user-plus"></i> Add Personnel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Personnel Modal -->
+    <div id="addPersonnelModal" class="modal hidden">
+        <div class="modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Add New Personnel</h2>
+                <button class="close-btn" onclick="closeAddPersonnelModal()">&times;</button>
+            </div>
+            <form id="addPersonnelForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newUsername">Username *</label>
+                        <input type="text" id="newUsername" required>
+                        <small id="usernameError" class="error-text hidden">Username already exists</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Password *</label>
+                        <input type="password" id="newPassword" required minlength="6">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newFullName">Full Name *</label>
+                        <input type="text" id="newFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newRole">Role *</label>
+                        <select id="newRole" required>
+                            <option value="">Select Role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Receptionist">Receptionist</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newEmail">Email</label>
+                        <input type="email" id="newEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="newPhone">Phone</label>
+                        <input type="tel" id="newPhone">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeAddPersonnelModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Add Personnel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden animate__animated animate__fadeIn">
+        <!-- Header -->
+        <header class="app-header animate__animated animate__fadeInDown">
+            <div class="header-left">
+                <i class="fas fa-crown"></i>
+                <h1>Grand Luxe Hotel</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="currentUser">Welcome, User</span>
+                    <span id="currentRole" class="role-badge"></span>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+    <nav class="sidebar animate__animated animate__fadeInLeft">
+            <ul class="nav-menu" id="navMenu">
+                <!-- Navigation items will be populated by JavaScript based on role -->
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+    <main class="main-content animate__animated animate__fadeIn">
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active animate__animated animate__fadeIn">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <button class="btn btn-primary admin-only" onclick="generateMonthlyReport()" style="display: none;">
+                            <i class="fas fa-file-alt"></i> Generate Monthly Report
+                        </button>
+                        <div class="live-indicator">
+                            <span class="status-dot"></span>
+                            Live Updates
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRooms">150</h3>
+                            <p>Total Rooms</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon occupied">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="occupiedRooms">89</h3>
+                            <p>Occupied</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon available">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="availableRooms">45</h3>
+                            <p>Available</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon maintenance">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="maintenanceRooms">16</h3>
+                            <p>Maintenance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <h3>Occupancy Rate</h3>
+                        <canvas id="occupancyChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Revenue Trend</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activities will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guest Management -->
+            <div id="guestManagement" class="content-section animate__animated animate__fadeIn">
+                <div class="section-header">
+                    <h2>Guest Management</h2>
+                    <button class="btn btn-primary" onclick="showModal('guestModal')">
+                        <i class="fas fa-plus"></i> Add Guest
+                    </button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="guestSearch" placeholder="Search guests...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Guest ID</th>
+                                <th>Name</th>
+                                <th>Room</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guestTableBody">
+                            <!-- Guest data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Room Management -->
+            <div id="roomManagement" class="content-section animate__animated animate__fadeIn">
+                <div class="section-header">
+                    <h2>Room Management</h2>
+                    <div class="room-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="available">Available</button>
+                        <button class="filter-btn" data-filter="occupied">Occupied</button>
+                    </div>
+                    <!-- Admin Only: Add Room Button -->
+                    <button class="btn btn-primary admin-only" id="addRoomBtn" onclick="showAddRoomModal()" style="display: none;">
+                        <i class="fas fa-plus"></i> Add Room
+                    </button>
+                </div>
+                
+                <div class="room-grid" id="roomGrid">
+                    <!-- Room cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Reservations -->
+            <div id="reservations" class="content-section animate__animated animate__fadeIn">
+                <div class="section-header">
+                    <h2>Reservations</h2>
+                    <button class="btn btn-primary" onclick="showModal('reservationModal')">
+                        <i class="fas fa-plus"></i> New Reservation
+                    </button>
+                </div>
+                
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentMonth"></h3>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing -->
+            <div id="billing" class="content-section animate__animated animate__fadeIn">
+                <div class="section-header">
+                    <h2>Billing & Payments</h2>
+                    <button class="btn btn-primary" onclick="showModal('invoiceModal')">
+                        <i class="fas fa-file-invoice"></i> Generate Invoice
+                    </button>
+                </div>
+                
+                <div class="billing-grid">
+                    <div class="billing-card">
+                        <h3>Pending Payments</h3>
+                        <div class="billing-list" id="pendingPayments">
+                            <!-- Pending payments will be populated -->
+                        </div>
+                    </div>
+                    
+                    <div class="billing-card">
+                        <h3>Recent Transactions</h3>
+                        <div class="billing-list" id="recentTransactions">
+                            <!-- Recent transactions will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Front Desk Operations -->
+            <div id="frontDesk" class="content-section animate__animated animate__fadeIn">
+                <div class="section-header">
+                    <h2>Front Desk Operations</h2>
+                </div>
+                
+                <div class="operations-grid">
+                    <div class="operation-card">
+                        <h3>Concierge Services</h3>
+                        <div class="service-requests" id="serviceRequests">
+                            <!-- Service requests will be populated -->
+                        </div>
+                        <button class="btn btn-secondary" onclick="showModal('serviceModal')">
+                            Add Request
+                        </button>
+                    </div>
+                    
+                    <div class="operation-card">
+                        <h3>Lost & Found</h3>
+                        <div class="lost-found-list" id="lostFoundList">
+                            <!-- Lost & found items will be populated -->
+                        </div>
+                        <button class="btn btn-secondary" onclick="showModal('lostFoundModal')">
+                            Add Item
+                        </button>
+                    </div>
+                    
+                    <div class="operation-card">
+                        <h3>Key Card Management</h3>
+                        <div class="key-card-status" id="keyCardStatus">
+                            <!-- Key card status will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="guestModal" class="modal animate__animated animate__fadeIn">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="guestModalTitle">Guest Registration</h3>
+                <button class="close-btn" onclick="hideModal('guestModal')">&times;</button>
+            </div>
+            <form id="guestForm" class="modal-form">
+                <input type="hidden" id="editGuestId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestName">Full Name *</label>
+                        <input type="text" id="guestName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guestEmail">Email *</label>
+                        <input type="email" id="guestEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestPhone">Phone *</label>
+                        <input type="tel" id="guestPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guestIdNumber">ID Number</label>
+                        <input type="text" id="guestIdNumber">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestRoomNumber">Assign Room</label>
+                        <select id="guestRoomNumber">
+                            <option value="">-- Select Room (Optional) --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guestStatus">Status *</label>
+                        <select id="guestStatus" required>
+                            <option value="Reserved">Reserved</option>
+                            <option value="Checked In">Checked In</option>
+                            <option value="Checked Out">Checked Out</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkInDate">Check-in Date & Time *</label>
+                        <input type="datetime-local" id="checkInDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOutDate">Check-out Date & Time *</label>
+                        <input type="datetime-local" id="checkOutDate" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('guestModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="guestSubmitBtn">Register Guest</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Room Modal (Admin Only) -->
+    <div id="roomModal" class="modal animate__animated animate__fadeIn">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="roomModalTitle">Add Room</h3>
+                <button class="close-btn" onclick="hideRoomModal()">&times;</button>
+            </div>
+            <form id="roomForm" class="modal-form">
+                <input type="hidden" id="roomId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomNumber">Room Number</label>
+                        <input type="text" id="roomNumber" required placeholder="e.g., 101, 205">
+                    </div>
+                    <div class="form-group">
+                        <label for="roomType">Room Type</label>
+                        <select id="roomType" required>
+                            <option value="">Select Type</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Suite">Suite</option>
+                            <option value="Presidential">Presidential</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomPrice">Price per Night (₹)</label>
+                        <input type="number" id="roomPrice" required min="0" step="0.01" placeholder="2000.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="roomAvailable">Availability</label>
+                        <select id="roomAvailable" required>
+                            <option value="true">Available</option>
+                            <option value="false">Occupied</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="roomDescription">Description</label>
+                    <textarea id="roomDescription" rows="3" placeholder="Room features and amenities..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideRoomModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="roomSubmitBtn">Add Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Monthly Report Modal -->
+    <div id="monthlyReportModal" class="modal animate__animated animate__fadeIn">
+        <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-chart-line"></i> AI-Generated Monthly Report</h3>
+                <button class="close-btn" onclick="closeReportModal()">&times;</button>
+            </div>
+            <div id="reportContent" class="modal-form">
+                <div style="text-align: center; padding: 2rem; color: #94a3b8;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>Generating AI report...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoiceModal" class="modal animate__animated animate__fadeIn">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-invoice"></i> Generate Invoice</h3>
+                <button class="close-btn" onclick="hideModal('invoiceModal')">&times;</button>
+            </div>
+            <form id="invoiceForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceGuest">Select Guest</label>
+                        <select id="invoiceGuest" required>
+                            <option value="">-- Select Guest --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceRoom">Room Number</label>
+                        <input type="text" id="invoiceRoom" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceCheckIn">Check-in Date</label>
+                        <input type="text" id="invoiceCheckIn" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceCheckOut">Check-out Date</label>
+                        <input type="text" id="invoiceCheckOut" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceNights">Number of Nights</label>
+                        <input type="number" id="invoiceNights" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceRoomRate">Room Rate per Night (₹)</label>
+                        <input type="number" id="invoiceRoomRate" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="invoiceExtras">Additional Charges (₹)</label>
+                    <input type="number" id="invoiceExtras" step="0.01" value="0" placeholder="Room service, minibar, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="invoiceTax">Tax (%)</label>
+                    <input type="number" id="invoiceTax" step="0.01" value="12" required>
+                </div>
+                <div style="background-color: #1e293b; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <h4 style="margin: 0 0 1rem 0; color: #e2e8f0;">Invoice Summary</h4>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #cbd5e1;">
+                        <span>Room Charges:</span>
+                        <span id="invoiceRoomTotal">₹0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #cbd5e1;">
+                        <span>Additional Charges:</span>
+                        <span id="invoiceExtrasTotal">₹0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #cbd5e1;">
+                        <span>Subtotal:</span>
+                        <span id="invoiceSubtotal">₹0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #cbd5e1;">
+                        <span>Tax:</span>
+                        <span id="invoiceTaxAmount">₹0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 2px solid #374151; font-size: 1.2rem; font-weight: bold; color: #10b981;">
+                        <span>Total Amount:</span>
+                        <span id="invoiceGrandTotal">₹0.00</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="invoicePaymentMethod">Payment Method (Optional)</label>
+                    <select id="invoicePaymentMethod">
+                        <option value="">-- Save as Pending --</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Net Banking">Net Banking</option>
+                    </select>
+                    <small style="color: #94a3b8; margin-top: 0.25rem; display: block;">Leave empty to save as pending payment, or select a method to mark as paid immediately</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('invoiceModal')">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="printInvoice()">
+                        <i class="fas fa-print"></i> Print Invoice
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Invoice
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="reservationModal" class="modal animate__animated animate__fadeIn">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> New Reservation</h3>
+                <button class="close-btn" onclick="hideModal('reservationModal')">&times;</button>
+            </div>
+            <form id="reservationForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reservationGuestName">Guest Name *</label>
+                        <input type="text" id="reservationGuestName" required placeholder="Full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="reservationEmail">Email *</label>
+                        <input type="email" id="reservationEmail" required placeholder="guest@example.com">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reservationPhone">Phone *</label>
+                        <input type="tel" id="reservationPhone" required placeholder="+91 1234567890">
+                    </div>
+                    <div class="form-group">
+                        <label for="reservationRoom">Room *</label>
+                        <select id="reservationRoom" required>
+                            <option value="">-- Select Room --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reservationCheckIn">Check-in Date & Time *</label>
+                        <input type="datetime-local" id="reservationCheckIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reservationCheckOut">Check-out Date & Time *</label>
+                        <input type="datetime-local" id="reservationCheckOut" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reservationSpecialRequests">Special Requests</label>
+                    <textarea id="reservationSpecialRequests" rows="3" placeholder="Any special requests or notes..."></textarea>
+                </div>
+                <div style="background-color: #1e293b; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: #cbd5e1;">Estimated Total:</span>
+                        <span id="reservationEstimatedTotal" style="font-size: 1.3rem; font-weight: bold; color: #10b981;">₹0.00</span>
+                    </div>
+                    <small style="color: #94a3b8; font-size: 0.85rem;">Based on room rate and number of nights</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('reservationModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Create Reservation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Concierge Service Modal -->
+    <div id="serviceModal" class="modal animate__animated animate__fadeIn">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-concierge-bell"></i> Add Service Request</h3>
+                <button class="close-btn" onclick="hideModal('serviceModal')">&times;</button>
+            </div>
+            <form id="serviceForm" class="modal-form" onsubmit="handleServiceSubmit(event)">
+                <div class="form-group">
+                    <label for="serviceGuestName">Guest Name *</label>
+                    <input type="text" id="serviceGuestName" required placeholder="Guest name">
+                </div>
+                <div class="form-group">
+                    <label for="serviceRoomNumber">Room Number *</label>
+                    <input type="text" id="serviceRoomNumber" required placeholder="Room number">
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">Service Type *</label>
+                    <select id="serviceType" required>
+                        <option value="">Select service type</option>
+                        <option value="Room Service">Room Service</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Tour Booking">Tour Booking</option>
+                        <option value="Restaurant Reservation">Restaurant Reservation</option>
+                        <option value="Spa Appointment">Spa Appointment</option>
+                        <option value="Laundry">Laundry</option>
+                        <option value="Wake-up Call">Wake-up Call</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDescription">Description *</label>
+                    <textarea id="serviceDescription" required placeholder="Service request details" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="serviceStatus">Status</label>
+                    <select id="serviceStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('serviceModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Add Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lost & Found Modal -->
+    <div id="lostFoundModal" class="modal animate__animated animate__fadeIn">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-box"></i> Add Lost & Found Item</h3>
+                <button class="close-btn" onclick="hideModal('lostFoundModal')">&times;</button>
+            </div>
+            <form id="lostFoundForm" class="modal-form" onsubmit="handleLostFoundSubmit(event)">
+                <div class="form-group">
+                    <label for="itemType">Item Type *</label>
+                    <select id="itemType" required>
+                        <option value="">Select item type</option>
+                        <option value="Lost">Lost (Reported by guest)</option>
+                        <option value="Found">Found (Found by staff)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="itemDescription">Item Description *</label>
+                    <textarea id="itemDescription" required placeholder="Describe the item" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemLocation">Location</label>
+                    <input type="text" id="itemLocation" placeholder="Where was it found/lost?">
+                </div>
+                <div class="form-group">
+                    <label for="itemReporterName">Reporter Name</label>
+                    <input type="text" id="itemReporterName" placeholder="Guest or staff name">
+                </div>
+                <div class="form-group">
+                    <label for="itemRoomNumber">Room Number</label>
+                    <input type="text" id="itemRoomNumber" placeholder="Related room number (if any)">
+                </div>
+                <div class="form-group">
+                    <label for="itemStatus">Status</label>
+                    <select id="itemStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="Claimed">Claimed</option>
+                        <option value="Disposed">Disposed</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('lostFoundModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Add Item
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

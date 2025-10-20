@@ -1,0 +1,35 @@
+# Java / Maven
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Eclipse/IntelliJ/VSCode
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Node
+/frontend/node_modules/
+
+# Environment files
+.env
+
+# Application properties with secrets
+backend/src/main/resources/application.properties
+
+# Optional: local OS-specific or tool directories
+.gradle/
+/.mvn/
